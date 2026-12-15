@@ -5,9 +5,12 @@ EstacaoMeteorologica::EstacaoMeteorologica(const std::string& tag, double temper
 }
 
 bool EstacaoMeteorologica::registrarTemperatura(double temperatura) {
-    (void)temperatura;
-    // TODO checkpoint 02: atualizar sensor e avaliar alarme somente se aceito.
-    return false;
+    // O sensor decide se a leitura e valida; se rejeitar, o alarme nao e avaliado.
+    if (!sensor_.atualizar(temperatura)) {
+        return false;
+    }
+    alarme_.avaliar(sensor_.valor());
+    return true;
 }
 
 double EstacaoMeteorologica::temperatura() const { return sensor_.valor(); }
